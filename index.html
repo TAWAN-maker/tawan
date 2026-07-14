@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppForge Studio | แหล่งรวมเว็บแอปพลิเคชันสำเร็จรูปสำหรับธุรกิจ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6', // Primary Violet
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        },
+                        darkBg: '#0b0f19',
+                        darkCard: '#161b26'
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e3748;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-[#0b0f19] text-gray-100 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Chrome App Helper Alert Bar (Floating Guide) -->
+    <div id="chrome-helper-bar" class="bg-gradient-to-r from-brand-900 to-indigo-950 border-b border-brand-500/30 text-white px-4 py-3 text-center relative z-50">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+            <span class="flex items-center gap-2 justify-center">
+                <i class="fa-brands fa-chrome text-brand-400 text-lg animate-spin"></i>
+                <span><strong>คุณกำลังเปิดไฟล์ผ่าน Google Chrome:</strong> คุณสามารถสร้างทางลัดเป็น App บนหน้าจอได้เพื่อความสะดวกในการเปิดครั้งถัดไป!</span>
+            </span>
+            <div class="flex items-center gap-3">
+                <button onclick="openChromeGuide()" class="px-3 py-1 bg-brand-500 hover:bg-brand-400 text-white rounded-lg font-bold transition text-xs flex items-center gap-1">
+                    <i class="fa-solid fa-circle-info"></i> ดูวิธีติดตั้ง
+                </button>
+                <button onclick="closeChromeHelper()" class="text-gray-400 hover:text-white transition text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-[#0b0f19]/95 backdrop-blur-md border-b border-gray-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-pink-500 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-500/20">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-xl tracking-wider text-white">AppForge</span>
+                        <span class="text-xs block text-brand-400 font-medium tracking-widest uppercase">Studio</span>
+                    </div>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#hero" class="text-gray-300 hover:text-brand-400 transition font-medium">หน้าแรก</a>
+                    <a href="#products" class="text-gray-300 hover:text-brand-400 transition font-medium">เว็บแอปของเรา</a>
+                    <a href="#calculator" class="text-gray-300 hover:text-brand-400 transition font-medium">ประเมินราคาซอฟต์แวร์</a>
+                    <a href="#about" class="text-gray-300 hover:text-brand-400 transition font-medium">ทำไมต้องเรา</a>
+                    <a href="#contact" class="text-gray-300 hover:text-brand-400 transition font-medium">ติดต่อสอบถาม</a>
+                </div>
+                <!-- Action Button -->
+                <div class="hidden md:block">
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white font-semibold transition shadow-md shadow-brand-500/10 hover:shadow-brand-500/20 text-sm inline-flex items-center gap-2">
+                        <i class="fa-solid fa-headset"></i> ปรึกษาฟรี
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0e1422] border-b border-gray-800 px-4 pt-2 pb-6 space-y-3 transition-all">
+            <a href="#hero" class="block py-2 px-3 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition">หน้าแรก</a>
+            <a href="#products" class="block py-2 px-3 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition">เว็บแอปของเรา</a>
+            <a href="#calculator" class="block py-2 px-3 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition">ประเมินราคาซอฟต์แวร์</a>
+            <a href="#about" class="block py-2 px-3 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition">ทำไมต้องเรา</a>
+            <a href="#contact" class="block py-2 px-3 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition">ติดต่อสอบถาม</a>
+            <div class="pt-2">
+                <a href="#contact" class="w-full text-center block px-4 py-2.5 rounded-lg bg-gradient-to-r from-brand-600 to-pink-600 text-white font-semibold shadow-lg">
+                    ปรึกษาโปรเจกต์ของคุณ
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-12 pb-24 lg:pt-20 lg:pb-32 overflow-hidden">
+        <!-- Background Orbs -->
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-brand-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-pink-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-300 text-sm font-semibold mx-auto lg:mx-0">
+                        <span class="flex h-2 w-2 rounded-full bg-brand-400 animate-pulse"></span>
+                        ศูนย์รวมเว็บแอปพลิเคชันสำเร็จรูป & รับพัฒนาซอฟต์แวร์
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        ยกระดับธุรกิจของคุณด้วย<br>
+                        <span class="gradient-text">เว็บแอปพลิเคชันพรีเมียม</span><br>
+                        พร้อมใช้งานทันที
+                    </h1>
+                    <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        ไม่ต้องเริ่มสร้างจากศูนย์! เรามีเว็บแอปพลิเคชันคุณภาพสูง ออกแบบมาเพื่อธุรกิจหลากหลายประเภท ทั้งระบบบริหารคลังสินค้า, ระบบจัดการจองคิว, แพลตฟอร์มการศึกษาออนไลน์ และอื่นๆ ปลอดภัย รวดเร็ว และปรับแต่งได้ครบวงจร
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#products" class="px-8 py-4 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white font-bold transition-all transform hover:-translate-y-1 shadow-lg shadow-brand-500/20 text-center">
+                            ดูเว็บแอปทั้งหมด <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#calculator" class="px-8 py-4 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 hover:text-white font-bold transition-all border border-gray-700 hover:border-brand-500/50 text-center">
+                            <i class="fa-solid fa-calculator mr-2"></i> ประเมินราคาด้วยตัวเอง
+                        </a>
+                    </div>
+                </div>
+                <!-- Interactive Hero Image / Mockup -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-[400px] lg:max-w-none">
+                        <!-- Tech Frame -->
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-brand-500 via-purple-600 to-pink-500 rounded-3xl blur-md opacity-30 animate-pulse"></div>
+                        <div class="relative bg-darkCard border border-gray-800 rounded-2xl overflow-hidden shadow-2xl">
+                            <!-- Window Bar -->
+                            <div class="bg-[#111622] px-4 py-3 border-b border-gray-800/60 flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                                <span class="text-xs text-gray-400 font-mono ml-2">appforge-dashboard.web.app</span>
+                            </div>
+                            <!-- Mock Interface -->
+                            <div class="p-6 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="space-y-1">
+                                        <div class="text-xs text-gray-400 uppercase tracking-wider">แผงควบคุมระบบ</div>
+                                        <div class="text-lg font-bold text-white">รายได้รวมของแอปพลิเคชัน</div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded bg-green-500/10 text-green-400 text-xs font-semibold">
+                                        <i class="fa-solid fa-trend-up"></i> +24% สัปดาห์นี้
+                                    </span>
+                                </div>
+                                <div class="h-32 bg-gray-900/60 rounded-xl border border-gray-800 flex items-end p-2 gap-2 justify-between">
+                                    <div class="w-[12%] bg-brand-500/20 rounded h-[40%] transition-all duration-1000 hover:bg-brand-500"></div>
+                                    <div class="w-[12%] bg-brand-500/30 rounded h-[60%] transition-all duration-1000 hover:bg-brand-500"></div>
+                                    <div class="w-[12%] bg-brand-500/20 rounded h-[50%] transition-all duration-1000 hover:bg-brand-500"></div>
+                                    <div class="w-[12%] bg-brand-500/40 rounded h-[75%] transition-all duration-1000 hover:bg-brand-500"></div>
+                                    <div class="w-[12%] bg-brand-500/50 rounded h-[65%] transition-all duration-1000 hover:bg-brand-500"></div>
+                                    <div class="w-[12%] bg-gradient-to-t from-brand-600 to-pink-500 rounded h-[90%] hover:scale-105 transition"></div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="p-3 bg-gray-900/40 rounded-lg border border-gray-800">
+                                        <div class="text-xs text-gray-400">ผู้ใช้ที่กำลังใช้งาน</div>
+                                        <div class="text-lg font-bold text-brand-400">1,248 คน</div>
+                                    </div>
+                                    <div class="p-3 bg-gray-900/40 rounded-lg border border-gray-800">
+                                        <div class="text-xs text-gray-400">ความเร็วการดาวน์โหลด</div>
+                                        <div class="text-lg font-bold text-pink-400">120 ms</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products & Showcase Section -->
+    <section id="products" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <span class="px-3 py-1 rounded-full bg-pink-500/10 text-pink-400 text-xs font-semibold uppercase tracking-wider">
+                Store Catalog
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">แอปพลิเคชันพรีเมียมที่พร้อมเป็นของคุณ</h2>
+            <p class="text-gray-400">เลือกเว็บแอปพลิเคชันที่ตรงกับสายงานของคุณ พร้อมรับสิทธิ์รับประกันดูแลระบบฟรี 1 ปีเต็ม</p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="mb-12 flex flex-col md:flex-row gap-4 items-center justify-between">
+            <!-- Search Input -->
+            <div class="relative w-full md:w-80">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text" id="product-search" placeholder="ค้นหาแอปพลิเคชันที่ต้องการ..." 
+                    class="w-full pl-10 pr-4 py-3 bg-[#111622] border border-gray-800 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition text-sm">
+            </div>
+
+            <!-- Categories Tabs -->
+            <div class="flex flex-wrap gap-2 justify-center" id="category-filters">
+                <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-brand-500 text-white shadow-md shadow-brand-500/20">ทั้งหมด</button>
+                <button data-filter="ecommerce" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800 transition-all">E-Commerce</button>
+                <button data-filter="management" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800 transition-all">จัดการระบบภายใน</button>
+                <button data-filter="service" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800 transition-all">บริการเฉพาะทาง</button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+            <!-- App Card 1: EasyShop CMS -->
+            <div class="product-card bg-darkCard border border-gray-800/80 hover:border-brand-500/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 flex flex-col h-full shadow-lg group" data-category="ecommerce">
+                <div class="relative h-48 bg-gradient-to-br from-indigo-900 to-slate-900 flex items-center justify-center p-6 text-white overflow-hidden">
+                    <i class="fa-solid fa-store text-6xl text-brand-400/40 absolute -right-4 -bottom-4 transform rotate-12 group-hover:scale-110 transition duration-300"></i>
+                    <div class="text-center z-10">
+                        <span class="px-2.5 py-1 rounded bg-brand-500/20 text-brand-300 text-xs font-semibold uppercase">E-Commerce</span>
+                        <h3 class="font-bold text-lg mt-2">EasyShop CMS Pro</h3>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            ระบบร้านค้าออนไลน์ประสิทธิภาพสูง มาพร้อมระบบหลังบ้านจัดการสต็อกสินค้า แดชบอร์ดวิเคราะห์ยอดขาย และระบบรับชำระเงินพร้อมเพย์อัตโนมัติ
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded"><i class="fa-solid fa-bolt mr-1 text-yellow-500"></i> โหลดเร็วพิเศษ</span>
+                            <span class="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded"><i class="fa-solid fa-qrcode mr-1 text-indigo-400"></i> QR PromptPay</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-gray-800 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-gray-500 block">ราคาเริ่มต้น</span>
+                            <span class="text-xl font-bold text-white">฿15,900</span>
+                        </div>
+                        <button onclick="openProductDetail('easyshop')" class="px-4 py-2 bg-brand-500 hover:bg-brand-400 text-white rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+                            ดูเพิ่มเติม <i class="fa-solid fa-circle-info"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App Card 2: HR Portal App -->
+            <div class="product-card bg-darkCard border border-gray-800/80 hover:border-brand-500/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 flex flex-col h-full shadow-lg group" data-category="management">
+                <div class="relative h-48 bg-gradient-to-br from-violet-900 to-slate-900 flex items-center justify-center p-6 text-white overflow-hidden">
+                    <i class="fa-solid fa-users text-6xl text-purple-400/40 absolute -right-4 -bottom-4 transform rotate-12 group-hover:scale-110 transition duration-300"></i>
+                    <div class="text-center z-10">
+                        <span class="px-2.5 py-1 rounded bg-purple-500/20 text-purple-300 text-xs font-semibold uppercase">Management</span>
+                        <h3 class="font-bold text-lg mt-2">Smart HR Portal</h3>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            ระบบบริหารจัดการบุคลากรและการลาออนไลน์ เช็คอินเข้างานผ่าน GPS/WiFi อัปโหลดเอกสารสำคัญ และระบบประเมินผลการทำงานในหนึ่งเดียว
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded"><i class="fa-solid fa-location-dot mr-1 text-red-400"></i> GPS เช็คอิน</span>
+                            <span class="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded"><i class="fa-solid fa-chart-pie mr-1 text-blue-400"></i> HR Report</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-gray-800 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-gray-500 block">ราคาเริ่มต้น</span>
+                            <span class="text-xl font-bold text-white">฿24,900</span>
+                        </div>
+                        <button onclick="openProductDetail('smarthr')" class="px-4 py-2 bg-brand-500 hover:bg-brand-400 text-white rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+                            ดูเพิ่มเติม <i class="fa-solid fa-circle-info"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App Card 3: ClinicQueue -->
+            <div class="product-card bg-darkCard border border-gray-800/80 hover:border-brand-500/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 flex flex-col h-full shadow-lg group" data-category="service">
+                <div class="relative h-48 bg-gradient-to-br from-emerald-900 to-slate-900 flex items-center justify-center p-6 text-white overflow-hidden">
+                    <i class="fa-solid fa-hospital-user text-6xl text-emerald-400/40 absolute -right-4 -bottom-4 transform rotate-12 group-hover:scale-110 transition duration-300"></i>
+                    <div class="text-center z-10">
+                        <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 text-xs font-semibold uppercase">Medical Service</span>
+                        <h3 class="font-bold text-lg mt-2">ClinicQueue Manager</h3>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            ระบบจองคิวออนไลน์และลงทะเบียนสำหรับคลินิกหรือร้านนวดสปา อัปเดตคิวเรียลไทม์ และระบบประวัติเวชระเบียนผู้ใช้เพื่อการดูแลที่มีคุณภาพ
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded"><i class="fa-solid fa-clock mr-1 text-green-400"></i> คิวเรียลไทม์</span>
+                            <span class="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded"><i class="fa-solid fa-calendar-check mr-1 text-emerald-400"></i> นัดหมายล่วงหน้า</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-gray-800 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-gray-500 block">ราคาเริ่มต้น</span>
+                            <span class="text-xl font-bold text-white">฿18,500</span>
+                        </div>
+                        <button onclick="openProductDetail('clinicqueue')" class="px-4 py-2 bg-brand-500 hover:bg-brand-400 text-white rounded-xl text-sm font-semibold transition flex items-center gap-1.5">
+                            ดูเพิ่มเติม <i class="fa-solid fa-circle-info"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive App Cost Calculator Section -->
+    <section id="calculator" class="py-20 bg-gray-900/40 border-y border-gray-800/60 relative">
+        <div class="absolute top-1/2 left-10 w-72 h-72 bg-brand-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-300 text-xs font-semibold uppercase">Cost Estimator</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">ประเมินราคาก่อนเริ่มงานด้วยตัวเอง</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        อยากได้ฟีเจอร์อื่นๆ นอกเหนือจากสำเร็จรูป? ลองใช้เครื่องมือช่วยประเมินราคาเพื่อสกรีนขอบเขตงานได้ง่ายๆ เพื่อการนำเสนอแนวคิดที่ชัดเจนที่สุด
+                    </p>
+                </div>
+
+                <!-- Live Calculator Panel -->
+                <div class="lg:col-span-7 bg-darkCard border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-brand-400"></i> ตั้งค่าแอปพลิเคชันของคุณ
+                        </h3>
+                        
+                        <!-- Slider -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center text-sm">
+                                <label for="pages-slider" class="text-gray-300">จำนวนหน้าที่ต้องการพัฒนา:</label>
+                                <span class="text-brand-400 font-bold" id="pages-val">5 หน้า</span>
+                            </div>
+                            <input type="range" id="pages-slider" min="1" max="25" value="5" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-brand-500">
+                        </div>
+
+                        <!-- Checkboxes -->
+                        <div class="space-y-3">
+                            <span class="text-sm text-gray-300 block">ฟังก์ชันเสริมที่จำเป็น:</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="flex items-center gap-3 p-3 bg-gray-900/50 rounded-xl border border-gray-800 cursor-pointer hover:bg-gray-800/50 transition">
+                                    <input type="checkbox" id="feat-auth" class="w-4 h-4 text-brand-600 bg-gray-800 border-gray-700 rounded focus:ring-brand-500" checked>
+                                    <span class="text-sm text-gray-300">ระบบเข้าสู่ระบบ/ผู้ใช้</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 bg-gray-900/50 rounded-xl border border-gray-800 cursor-pointer hover:bg-gray-800/50 transition">
+                                    <input type="checkbox" id="feat-pay" class="w-4 h-4 text-brand-600 bg-gray-800 border-gray-700 rounded focus:ring-brand-500">
+                                    <span class="text-sm text-gray-300">ช่องทางชำระเงินออนไลน์</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price display -->
+                        <div class="p-5 bg-gradient-to-r from-brand-900/50 to-pink-900/30 rounded-2xl border border-brand-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs text-brand-300 block tracking-wider font-semibold uppercase">ราคาประเมินโดยประมาณ</span>
+                                <span class="text-3xl font-extrabold text-white" id="calc-price">฿15,000</span>
+                            </div>
+                            <a href="#contact" onclick="fillCalculatedAmount()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-pink-600 hover:from-brand-500 hover:to-pink-500 text-white font-bold transition text-center shadow-lg">
+                                ปรึกษาโปรเจกต์นี้
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us / Strengths -->
+    <section id="about" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-300 text-xs font-semibold uppercase">Core Strengths</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">ทำไมธุรกิจมากมายจึงวางใจเรา</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-8 bg-darkCard border border-gray-800 rounded-2xl space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-code"></i></div>
+                <h3 class="text-lg font-bold text-white">ซอร์สโค้ดสะอาด & ปลอดภัย</h3>
+                <p class="text-gray-400 text-sm">ปลอดภัยสูงตามหลักสากล รองรับโครงสร้างพื้นฐานที่เสถียรและเร็วสูงสุด</p>
+            </div>
+            <div class="p-8 bg-darkCard border border-gray-800 rounded-2xl space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-pink-400 flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-circle-nodes"></i></div>
+                <h3 class="text-lg font-bold text-white">พร้อมขึ้น Cloud ทันที</h3>
+                <p class="text-gray-400 text-sm">ติดตั้งง่ายด้วยการจัดการบนระบบ Cloud Server ยักษ์ใหญ่ที่เสถียรที่สุด</p>
+            </div>
+            <div class="p-8 bg-darkCard border border-gray-800 rounded-2xl space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-emerald-400 flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-headphones-simple"></i></div>
+                <h3 class="text-lg font-bold text-white">ทีมงานสแตนด์บาย 24/7</h3>
+                <p class="text-gray-400 text-sm">บริการดูแลหลังการขายโดยทีมงานคนไทยเพื่อความราบรื่นของระบบคุณ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Contact Details -->
+            <div class="lg:col-span-5 space-y-8">
+                <div class="space-y-4">
+                    <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-300 text-xs font-semibold uppercase">Get In Touch</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">ต้องการเว็บแอปด่วน หรือสร้างโปรเจกต์ใหม่?</h2>
+                    <p class="text-gray-400">คุยกับผู้พัฒนาตัวจริงเพื่อขอคำแนะนำด้านระบบได้อย่างรวดเร็วและเป็นมืออาชีพ</p>
+                </div>
+
+                <!-- Clickable Real-Person Profile Card linking to Instagram -->
+                <a href="https://www.instagram.com/tawan_ij?igsh=MTN0aXFwYWc4cjc3ag%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="block bg-gradient-to-b from-[#161d30] to-[#0f1422] border border-brand-500/30 hover:border-brand-500/80 rounded-3xl overflow-hidden shadow-2xl hover:shadow-brand-500/20 transition-all duration-500 group cursor-pointer transform hover:-translate-y-1">
+                    <!-- Profile Image Wrapper -->
+                    <div class="relative w-full h-80 sm:h-96 overflow-hidden bg-gray-900">
+                        <img src="unnamed.webp" alt="คุณตะวัน (Tawan) - AGIHBOT" class="w-full h-full object-cover object-center transition-all duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/600x600/331a4d/ffffff?text=Tawan+AGIHBOT'">
+                        
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#161d30] via-transparent to-transparent"></div>
+                        
+                        <!-- Floating Badges -->
+                        <div class="absolute top-4 left-4 flex flex-col gap-2">
+                            <span class="px-3 py-1.5 rounded-full bg-darkBg/80 backdrop-blur-md border border-brand-500/30 text-brand-300 text-xs font-bold flex items-center gap-1.5 shadow-lg">
+                                <i class="fa-solid fa-circle-check text-brand-400"></i> หัวหน้าผู้พัฒนาระบบ (Founder)
+                            </span>
+                        </div>
+                        
+                        <div class="absolute top-4 right-4">
+                            <span class="px-3 py-1.5 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-500/40 text-emerald-400 text-xs font-bold flex items-center gap-1.5 shadow-lg animate-pulse">
+                                <span class="h-2 w-2 rounded-full bg-emerald-400"></span> พร้อมให้คำปรึกษา
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Profile Text Information -->
+                    <div class="p-6 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h4 class="font-extrabold text-2xl text-white tracking-wide">คุณตะวัน (Tawan)</h4>
+                                <span class="text-xs text-gray-400 block mt-0.5">ฉายาผู้พัฒนา: <span class="text-brand-400 font-bold font-mono">AGIHBOT</span></span>
+                            </div>
+                            <!-- Instagram Connection Action Button -->
+                            <div class="px-4 py-2 bg-gradient-to-r from-pink-500 via-purple-600 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white rounded-xl text-xs font-bold shadow-lg flex items-center gap-1.5 transition duration-300">
+                                <i class="fa-brands fa-instagram text-sm"></i> @tawan_ij <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-300 text-sm leading-relaxed border-t border-gray-800/80 pt-4">
+                            "ยินดีต้อนรับครับผม ตะวัน หัวหน้าทีมพัฒนาตัวจริงของ AppForge Studio ผมดูแลรับผิดชอบและควบคุมดูแลโค้ดทุกบรรทัดของทุกโปรเจกต์ด้วยตัวเอง มั่นใจได้ในความปลอดภัยของข้อมูล ความรวดเร็วในการเปิดเว็บ และความเป็นมืออาชีพของทีมงานครับ สามารถคลิกการ์ดนี้เพื่อติดตามผลงานและติดต่อผมทาง Instagram ได้โดยตรงเลยครับ"
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Contact Form Card -->
+            <div class="lg:col-span-7 bg-darkCard border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+                <form id="consultation-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <div class="flex items-center gap-4 pb-4 border-b border-gray-800">
+                        <img src="unnamed.webp" alt="คุณตะวัน Profile" class="w-14 h-14 rounded-full object-cover border-2 border-brand-500/60 shadow-md" onerror="this.src='https://placehold.co/150x150/331a4d/ffffff?text=Tawan'">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">ส่งข้อมูลหารือโปรเจกต์กับคุณตะวัน</h3>
+                            <p class="text-xs text-brand-400">กรอกฟอร์มเพื่อส่งรายละเอียดโครงการหาหัวหน้าผู้พัฒนาระบบโดยตรง</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label for="form-name" class="text-sm text-gray-300 block">ชื่อ-นามสกุล <span class="text-red-500">*</span></label>
+                            <input type="text" id="form-name" required class="w-full bg-[#111622] border border-gray-800 rounded-xl p-3 text-white placeholder-gray-600 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        </div>
+                        <div class="space-y-2">
+                            <label for="form-email" class="text-sm text-gray-300 block">อีเมลของคุณ <span class="text-red-500">*</span></label>
+                            <input type="email" id="form-email" required class="w-full bg-[#111622] border border-gray-800 rounded-xl p-3 text-white placeholder-gray-600 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="form-interest" class="text-sm text-gray-300 block">ระบบแอปพลิเคชันที่สนใจ</label>
+                        <select id="form-interest" class="w-full bg-[#111622] border border-gray-800 rounded-xl p-3 text-gray-300 focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            <option value="custom">สร้างระบบตามความต้องการใหม่ (Custom Project)</option>
+                            <option value="easyshop">EasyShop CMS Pro (E-Commerce)</option>
+                            <option value="smarthr">Smart HR Portal (จัดการบุคลากร)</option>
+                            <option value="clinicqueue">ClinicQueue Manager (จองคิว)</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="form-message" class="text-sm text-gray-300 block">รายละเอียดของโปรเจกต์เพิ่มเติม (ถ้ามี)</label>
+                        <textarea id="form-message" rows="4" class="w-full bg-[#111622] border border-gray-800 rounded-xl p-3 text-white placeholder-gray-600 focus:ring-2 focus:ring-brand-500 focus:outline-none" placeholder="บอกจุดประสงค์หรือความเร็วที่คาดหวังได้ที่นี่..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-600 to-pink-600 hover:from-brand-500 hover:to-pink-500 text-white font-bold transition shadow-lg shadow-brand-600/20 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> ส่งข้อมูลปรึกษาโปรเจกต์
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chrome Installation Guide Modal -->
+    <div id="chrome-guide-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm hidden">
+        <div class="relative bg-darkCard border border-gray-800 rounded-3xl max-w-lg w-full shadow-2xl p-6 sm:p-8 space-y-6">
+            <button onclick="closeChromeGuide()" class="absolute top-4 right-4 text-gray-400 hover:text-white bg-gray-800 hover:bg-gray-700 w-8 h-8 rounded-full flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 bg-brand-500/10 text-brand-400 rounded-2xl flex items-center justify-center text-3xl mx-auto"><i class="fa-brands fa-chrome"></i></div>
+                <h3 class="text-xl font-bold text-white">วิธีเปลี่ยนไฟล์นี้เป็น "แอป Chrome" บนหน้าจอ</h3>
+                <p class="text-xs text-gray-400">เปิดไฟล์นี้ด้วย Google Chrome แล้วทำตาม 3 ขั้นตอนง่ายๆ ดังนี้:</p>
+            </div>
+            <div class="space-y-4">
+                <div class="flex gap-3 items-start text-sm">
+                    <span class="w-6 h-6 rounded-full bg-brand-500 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">1</span>
+                    <p class="text-gray-300">คลิกที่ปุ่ม <strong>จุดสามจุด (⋮)</strong> มุมขวาบนของ Google Chrome</p>
+                </div>
+                <div class="flex gap-3 items-start text-sm">
+                    <span class="w-6 h-6 rounded-full bg-brand-500 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">2</span>
+                    <p class="text-gray-300">เลือกเมนู <strong>เครื่องมือเพิ่มเติม (Save and share / More tools)</strong> &gt; <strong>สร้างทางลัด... (Create shortcut...)</strong></p>
+                </div>
+                <div class="flex gap-3 items-start text-sm">
+                    <span class="w-6 h-6 rounded-full bg-brand-500 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">3</span>
+                    <p class="text-gray-300">ตั้งชื่อ "AppForge Studio" และติ๊กถูกที่ <strong>"เปิดเป็นหน้าต่าง" (Open as window)</strong> แล้วกดสร้าง</p>
+                </div>
+            </div>
+            <p class="text-center text-xs text-emerald-400 font-bold bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/20">
+                <i class="fa-solid fa-square-check"></i> เพียงเท่านี้ไฟล์นี้ก็จะกลายเป็นแอปบนหน้าจอคอมพิวเตอร์ของคุณทันที!
+            </p>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden">
+        <div class="relative bg-darkCard border border-gray-800 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 space-y-6">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white bg-gray-800 hover:bg-gray-700 w-8 h-8 rounded-full flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content" class="space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="success-toast" class="fixed bottom-5 right-5 z-50 bg-[#161b26] border border-green-500 text-white px-5 py-4 rounded-2xl shadow-xl flex items-center gap-3 max-w-sm transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <span class="w-8 h-8 bg-green-500/10 text-green-400 rounded-full flex items-center justify-center text-lg flex-shrink-0">
+            <i class="fa-solid fa-circle-check"></i>
+        </span>
+        <div>
+            <h4 class="font-bold text-sm text-white">ส่งข้อมูลเรียบร้อยแล้ว</h4>
+            <p class="text-xs text-gray-400 mt-0.5">ทีมวิศวกรซอฟต์แวร์ของเราจะติดต่อกลับภายใน 24 ชม.</p>
+        </div>
+    </div>
+
+    <!-- Interactive Javascript Logic -->
+    <script>
+        // Chrome Helper Close Function
+        function closeChromeHelper() {
+            document.getElementById('chrome-helper-bar').classList.add('hidden');
+        }
+
+        // Chrome Installation Guide Modals Toggle
+        function openChromeGuide() {
+            document.getElementById('chrome-guide-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeChromeGuide() {
+            document.getElementById('chrome-guide-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Price Calculator
+        const pagesSlider = document.getElementById('pages-slider');
+        const pagesVal = document.getElementById('pages-val');
+        const featAuth = document.getElementById('feat-auth');
+        const featPay = document.getElementById('feat-pay');
+        const calcPriceText = document.getElementById('calc-price');
+
+        let calculatedResult = 15000;
+
+        function updateCost() {
+            const pages = parseInt(pagesSlider.value);
+            pagesVal.textContent = `${pages} หน้า`;
+            let basePrice = 8000; 
+            let perPageRate = 1200;
+            let authCost = featAuth.checked ? 3000 : 0;
+            let payCost = featPay.checked ? 5000 : 0;
+            let total = basePrice + (pages * perPageRate) + authCost + payCost;
+            calculatedResult = Math.round(total);
+            calcPriceText.textContent = `฿${calculatedResult.toLocaleString()}`;
+        }
+
+        pagesSlider.addEventListener('input', updateCost);
+        featAuth.addEventListener('change', updateCost);
+        featPay.addEventListener('change', updateCost);
+
+        function fillCalculatedAmount() {
+            const interestSelect = document.getElementById('form-interest');
+            interestSelect.value = 'custom';
+            const messageArea = document.getElementById('form-message');
+            messageArea.value = `[ระบบประเมินราคา]: หน้าที่ต้องการ: ${pagesSlider.value} หน้า | ฟังก์ชัน: สมาชิก (${featAuth.checked ? 'ใช่':'ไม่'}), รับชำระเงิน (${featPay.checked ? 'ใช่':'ไม่'}) | งบประมาณประเมิน: ฿${calculatedResult.toLocaleString()}`;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Catalog Filter/Search
+        const searchInput = document.getElementById('product-search');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        function filterProducts() {
+            const query = searchInput.value.toLowerCase().trim();
+            const activeFilterBtn = document.querySelector('.filter-btn.bg-brand-500');
+            const activeFilter = activeFilterBtn ? activeFilterBtn.getAttribute('data-filter') : 'all';
+
+            productCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const text = card.querySelector('p').textContent.toLowerCase();
+                const matchesSearch = title.includes(query) || text.includes(query);
+                const matchesCategory = activeFilter === 'all' || category === activeFilter;
+
+                if (matchesSearch && matchesCategory) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        searchInput.addEventListener('input', filterProducts);
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.className = "filter-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800 transition-all";
+                });
+                btn.className = "filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-brand-500 text-white shadow-md shadow-brand-500/20";
+                filterProducts();
+            });
+        });
+
+        // Detail Modals
+        const productDetailsData = {
+            easyshop: {
+                title: "EasyShop CMS Pro",
+                category: "E-Commerce",
+                desc: "ระบบร้านค้าออนไลน์เต็มรูปแบบที่ช่วยให้การค้าขายผ่านช่องทางออนไลน์ของคุณง่ายขึ้นถึงขีดสุด",
+                price: "฿15,900",
+                features: ["ระบบสินค้าและจัดการสต็อก", "ตะกร้าสินค้า One-Page Checkout", "ระบบชำระเงินพร้อมเพย์อัตโนมัติ"]
+            },
+            smarthr: {
+                title: "Smart HR Portal",
+                category: "Management",
+                desc: "ระบบบริหารจัดการบุคลากรและการลาออนไลน์ เช็คอินเข้างานผ่าน GPS/WiFi และอัปโหลดเอกสารสำคัญ",
+                price: "฿24,900",
+                features: ["เช็คอินเวลาเข้างานด้วยพิกัด GPS", "ยื่นคำขอการลาออนไลน์ผ่านมือถือ", "แดชบอร์ดสรุปชั่วโมงทำงานพนักงาน"]
+            },
+            clinicqueue: {
+                title: "ClinicQueue Manager",
+                category: "Medical Service",
+                desc: "ระบบจองคิวออนไลน์และจัดสรรคิวสำหรับคลินิกหรือร้านนวดสปา อัปเดตสเตตัสสดแบบเรียลไทม์",
+                price: "฿18,500",
+                features: ["รองรับคนไข้/ลูกค้าในการนัดหมายล่วงหน้า", "จอแสดงสถานะคิวไลฟ์สดสำหรับทีวี", "ประวัติข้อมูลเวชระเบียนและความปลอดภัยสูง"]
+            }
+        };
+
+        const modal = document.getElementById('product-modal');
+        const modalContent = document.getElementById('modal-content');
+
+        function openProductDetail(key) {
+            const app = productDetailsData[key];
+            if (!app) return;
+
+            let featuresHtml = '';
+            app.features.forEach(feat => {
+                featuresHtml += `
+                    <li class="flex items-start gap-3 text-sm text-gray-300">
+                        <span class="w-5 h-5 rounded-full bg-brand-500/15 text-brand-400 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-check text-xs"></i></span>
+                        ${feat}
+                    </li>
+                `;
+            });
+
+            modalContent.innerHTML = `
+                <div class="space-y-4">
+                    <span class="px-2.5 py-1 rounded bg-brand-500/20 text-brand-300 text-xs font-semibold uppercase">${app.category}</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white">${app.title}</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">${app.desc}</p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="font-bold text-white text-base">ฟังก์ชันการทำงานหลัก:</h4>
+                    <ul class="space-y-2">${featuresHtml}</ul>
+                </div>
+                <div class="p-4 bg-gray-900/40 rounded-2xl border border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs text-gray-500 block">ราคาเริ่มต้น</span>
+                        <span class="text-2xl font-extrabold text-white">${app.price}</span>
+                    </div>
+                    <a href="#contact" onclick="selectInterest('${key}')" class="w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-white font-bold transition">
+                        สั่งซื้อระบบนี้
+                    </a>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function selectInterest(key) {
+            const interestSelect = document.getElementById('form-interest');
+            interestSelect.value = key;
+            closeProductModal();
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProductModal();
+        });
+
+        // Form Submit
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalContent = submitBtn.innerHTML;
+
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin mr-2"></i> กำลังส่งข้อความหาคุณตะวัน...`;
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                document.getElementById('form-name').value = '';
+                document.getElementById('form-email').value = '';
+                document.getElementById('form-message').value = '';
+
+                submitBtn.innerHTML = originalContent;
+                submitBtn.disabled = false;
+
+                const toast = document.getElementById('success-toast');
+                toast.classList.remove('opacity-0', 'translate-y-20', 'pointer-events-none');
+
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-20', 'pointer-events-none');
+                }, 4000);
+            }, 1500);
+        }
+
+        updateCost();
+    </script>
+</body>
+</html>
